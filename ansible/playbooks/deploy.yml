@@ -38,6 +38,9 @@
     
     - role: postgres_exporter
       tags: [postgres_exporter, exporters, monitoring]
+
+    - role: cadvisor
+      tags: [cadvisor, monitoring]
     
     - role: prometheus
       tags: [prometheus, monitoring]

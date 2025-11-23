@@ -32,7 +32,7 @@ prometheus_evaluation_interval: "15s"
 
 # Включить Docker Service Discovery
 # Prometheus будет автоматически находить контейнеры
-prometheus_docker_sd_enabled: true
+prometheus_docker_sd_enabled: false
 
 # Порт Docker metrics (из роли docker)
 prometheus_docker_metrics_port: 9323
@@ -87,3 +87,9 @@ prometheus_static_targets:
     targets: ["host.docker.internal:{{ prometheus_docker_metrics_port }}"]
     labels:
       service: "docker"
+
+  # cAdvisor (метрики контейнеров: CPU, RAM, Network, Disk I/O)
+  - job_name: "cadvisor"
+    targets: ["{{ cadvisor_container_name }}:8080"]
+    labels:
+      service: "cadvisor"
